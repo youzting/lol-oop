@@ -6,6 +6,10 @@ public abstract class Champion {
     private int defence;
     private boolean stun = false;
     private int stunturn = 0;
+    private int buffTurn =0;
+    private int buffDefence = 0;
+
+
 
     public Champion(String name, int level, int hp, int attackDamage, int defence) {
         this.name = name;
@@ -30,7 +34,8 @@ public abstract class Champion {
     }
 
     public void addDefence(int amount) {
-        defence += defence;
+        defence += amount
+        ;
         System.out.println(name+"의 방어력이"+amount+"만큼 상승");
     }
 
@@ -115,4 +120,8 @@ public abstract class Champion {
     public abstract void useW(Champion target);
     public abstract void useE(Champion target);
     public abstract void useR(Champion target);
+
+    public abstract void passive(Champion target);
+
+
 }

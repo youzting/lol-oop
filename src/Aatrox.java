@@ -1,4 +1,6 @@
-public class Aatrox extends Champion{
+import java.io.Serializable;
+
+public class Aatrox extends Champion implements MeleeChampion{
 
     public Aatrox(){
         super("아트록스",6,1320,85,62);
@@ -41,14 +43,25 @@ public class Aatrox extends Champion{
     public void useE(Champion target) {
         System.out.println(getName() + "의 파멸의 돌진(E)");
         int heal = target.takeDamage(getAttackDamage() + 20);
-        lifeSteal(heal);
+        lifeSteal(heal /2);
     }
     @Override
     public void useR(Champion target) {
         System.out.println(getName() + "의 세계의 종결자(R)");
 
-        int heal = target.takeDamage(getAttackDamage() + 20);
+        int heal = target.takeDamage(getAttackDamage() + 80);
         lifeSteal(heal);
 
+    }
+
+    @Override
+    public void passive(Champion target) {
+        dash(target);
+    }
+
+    @Override
+    public void dash(Champion target){
+        System.out.println(getName()+"돌진");
+        target.takeDamage(getAttackDamage()+40);
     }
 }

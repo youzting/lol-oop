@@ -1,4 +1,4 @@
-public class Irelia extends Champion {
+public class Irelia extends Champion implements AdChampion{
     public Irelia(){
         super( "이렐리아", 6,1205, 83, 60);
     }
@@ -33,7 +33,7 @@ public class Irelia extends Champion {
     public void useW(Champion target) {
         System.out.println(getName() + "저항의 춤(W)");
         target.takeDamage(getAttackDamage() + 15);
-        addDefence(1);
+        addDefence(2);
     }
     @Override
     public void useE(Champion target) {
@@ -46,6 +46,17 @@ public class Irelia extends Champion {
         System.out.println(getName() + "의 선봉진격검(R)");
         target.takeDamage(getAttackDamage() + 50);
         useQ(target);
+    }
+    @Override
+    public void passive(Champion target) {
+        doubleAt(target);
+    }
+
+    @Override
+    public void doubleAt(Champion target){
+        System.out.println(getName()+"평타 2대");
+        target.takeDamage(getAttackDamage());
+        target.takeDamage(getAttackDamage());
     }
 
 

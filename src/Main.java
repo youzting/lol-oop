@@ -14,7 +14,9 @@ public class Main {
             double r = Math.random();
             double c = Math.random();
            if(aatrox.cantMove()) {
-               if (r < 0.5) {
+               if (r < 0.1) {
+                   aatrox.passive(irelia);
+               }else if (r < 0.5) {
                    aatrox.basicAttack(irelia);
                } else if (r < 0.63) {
                    aatrox.useQ(irelia);
@@ -30,7 +32,9 @@ public class Main {
                }
            }
            if(irelia.cantMove()) {
-               if (c < 0.5) {
+               if (c < 0.1) {
+                   irelia.passive(aatrox);
+               } else if (c < 0.5) {
                    irelia.basicAttack(aatrox);
                } else if (c < 0.63) {
                    irelia.useQ(aatrox);
