@@ -6,8 +6,6 @@ public abstract class Champion {
     private int defence;
     private boolean stun = false;
     private int stunturn = 0;
-    private int buffTurn =0;
-    private int buffDefence = 0;
 
 
 
@@ -49,7 +47,7 @@ public abstract class Champion {
         System.out.println(name+"이(가)"+turn+"턴 만큼 기절");
     }
 
-    public boolean cantMove(){
+    public boolean canMove(){
         if(!stun){
             return true;
         }

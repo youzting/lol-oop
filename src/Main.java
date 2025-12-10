@@ -13,7 +13,7 @@ public class Main {
         while(!aatrox.isDead() && !irelia.isDead()) {
             double r = Math.random();
             double c = Math.random();
-           if(aatrox.cantMove()) {
+           if(aatrox.canMove()) {
                if (r < 0.1) {
                    aatrox.passive(irelia);
                }else if (r < 0.5) {
@@ -31,7 +31,7 @@ public class Main {
                    break;
                }
            }
-           if(irelia.cantMove()) {
+           if(irelia.canMove()) {
                if (c < 0.1) {
                    irelia.passive(aatrox);
                } else if (c < 0.5) {
