@@ -1,6 +1,12 @@
 public class Irelia extends Champion implements AdChampion{
     public Irelia(){
-        super( "이렐리아", 6,1205, 83, 60);
+            super(
+                    "이렐리아",
+                    GameConstants.IRELIA_LEVEL,
+                    GameConstants.IRELIA_BASE_HP,
+                    GameConstants.IRELIA_BASE_AD,
+                    GameConstants.IRELIA_BASE_DEF
+            );
     }
     @Override
     public void useQ(Champion target) {

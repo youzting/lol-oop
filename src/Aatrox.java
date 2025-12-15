@@ -1,9 +1,13 @@
-import java.io.Serializable;
-
 public class Aatrox extends Champion implements MeleeChampion{
 
-    public Aatrox(){
-        super("아트록스",6,1320,85,62);
+    public Aatrox() {
+        super(
+                "아트록스",
+                GameConstants.AATROX_LEVEL,
+                GameConstants.AATROX_BASE_HP,
+                GameConstants.AATROX_BASE_AD,
+                GameConstants.AATROX_BASE_DEF
+        );
     }
     public double crit = 0.2;
     @Override

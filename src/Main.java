@@ -10,10 +10,10 @@ public class Main {
 
 
 
-        while(!aatrox.isDead() && !irelia.isDead()) {
+        while(true) {
             double r = Math.random();
             double c = Math.random();
-           if(aatrox.canMove()) {
+           if(!aatrox.isDead() && aatrox.canMove()) {
                if (r < 0.1) {
                    aatrox.passive(irelia);
                }else if (r < 0.5) {
@@ -27,11 +27,9 @@ public class Main {
                } else if (r < 0.9) {
                    aatrox.useR(irelia);
                }
-               if (irelia.isDead()) {
-                   break;
-               }
+
            }
-           if(irelia.canMove()) {
+           if(!irelia.isDead() && irelia.canMove()) {
                if (c < 0.1) {
                    irelia.passive(aatrox);
                } else if (c < 0.5) {
@@ -46,10 +44,16 @@ public class Main {
                    irelia.useR(aatrox);
                }
 
-               if (aatrox.isDead()) {
-                   break;
-               }
+
            }
+
+            if (aatrox.isDead()) {
+                if (!aatrox.resurrect()) break;
+            }
+            if (irelia.isDead()) {
+                if (!irelia.resurrect()) break;
+            }
+            System.out.println("총 전투 발생 횟수: " + Champion.getBattleCount());
 
         }
     }
